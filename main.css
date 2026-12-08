@@ -1,26 +1,27 @@
-/* Frappe Theme
- *
- * text: #c6d0f5
- * text-secondary: #8CAAEE
- * text-background: #B5BFE2
- * prompt: #EA999C
- * URLs: #f2d5cf
- * selection: #626880
- * active border: #babbf1
- * background: #303446
- * */
-@import "tailwindcss";
-@plugin "daisyui" {
-  themes: false;
+:root {
+  --color-background: #F3F8FF;
+  --color-accent-light: #E26EE5;
+  --color-accent: #7E30E1;
+  --color-accent-dark: #49108B;
+
+  --color-text: var(--color-accent-dark);
+  --color-text-secondary: var(--color-accent);
+  --color-text-background: var(--color-accent-dark);
+  --color-prompt: var(--color-accent-light);
+  --color-url: var(--color-accent-light);
+  --color-selection: var(--color-accent-dark);
+  --color-active-border: var(--color-accent-light);
+  --color-surface: var(--color-accent);
+  --color-surface-hover: var(--color-accent-light);
+  --color-white: var(--color-background);
+  --color-linkedin: var(--color-accent);
+  --color-github: var(--color-accent-light);
+  --color-charm: var(--color-accent-dark);
 }
-@plugin "./catppuccinTheme.latte.ts";
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
 
 * {
-  background: #303446;
-  font-family: 'IBM Plex Mono', monospace;
-  font-weight: 500;
-  color: #c6d0f5;
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 body {
@@ -36,41 +37,41 @@ h3 {
   font-size: inherit;
   padding: 0 0.5em;
   margin-bottom: 0;
-  background-color: #684eff;
-  color: #fafafa;
+  background-color: var(--color-accent);
+  color: var(--color-white);
 }
 
 a {
-  color: #f2d5cf;
+  color: var(--color-url);
   text-decoration: none;
 }
 
 footer {
-  color: #B5BFE2;
+  color: var(--color-text-background);
   margin-top: auto;
 }
 
 .text-background {
-  color:#B5BFE2;
+  color: var(--color-text-background);
 }
 
 .text-secondary {
-  color:#8CAAEE;
+  color: var(--color-text-secondary);
 }
 .linkedin:hover {
-  color: #1a8cd8;
+  color: var(--color-linkedin);
 }
 
 .github:hover {
-  color: #a6d189;
+  color: var(--color-github);
 }
 
 .charm:hover {
-  color: #ff6dff;
+  color: var(--color-charm);
 }
 
 .cursor {
-  color: #f2d5cf;
+  color: var(--color-prompt);
 }
 
 .output {
@@ -84,7 +85,7 @@ footer {
   animation: typing 2s steps(25), blink .5s step-end infinite alternate;
   white-space: nowrap;
   overflow: hidden;
-  border-right: 10px solid #f2d5cf;
+  border-right: 10px solid var(--color-url);
 }
 
 /* animation */
@@ -116,29 +117,29 @@ table th,
 table td {
   padding: 0.75rem 1rem;
   text-align: left;
-  /* border: 1px solid #626880; */
+  /* border: 1px solid var(--color-selection); */
   vertical-align: top;
 }
 
 table th {
-  background-color: #414559;
-  color: #c6d0f5;
+  background-color: var(--color-surface);
+  color: var(--color-text);
   font-weight: 700;
-  /* border-bottom: 2px solid #8CAAEE; */
+  /* border-bottom: 2px solid var(--color-text-secondary); */
 }
 
 table td {
-  background-color: #303446;
-  color: #c6d0f5;
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
 table tr:nth-child(even) td {
-  background-color: #292c3c;
+  background-color: var(--color-surface-hover);
 }
 
 table tr:hover td {
-  background-color: #414559;
-  color: #f2d5cf;
+  background-color: var(--color-surface);
+  color: var(--color-url);
 }
 
 table td:empty {
