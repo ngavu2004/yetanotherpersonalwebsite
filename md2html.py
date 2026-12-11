@@ -7,7 +7,7 @@ from markdown.inlinepatterns import InlineProcessor
 import shutil
 from xml.etree import ElementTree as etree
 from bs4 import BeautifulSoup
-
+import subprocess
 
 
 
@@ -151,4 +151,12 @@ if __name__ == "__main__":
     
     blog_name, saved_dir = convert_to_html(args.filename)
     add_blog_link(blog_name, saved_dir)
-    print(f"Done added {blog_name} to the blog list!")
+    print(f"Done converting {blog_name} to html file!")
+
+    try:
+        subprocess.run(["git", "add", "."], check=True)
+        subprocess.run(["git", "commit", "-m", "Add new blog"], check=True)
+        subprocess.run(["git", "push", "origin", "main"], check=True)
+        print("Successfully pushed to remote.")
+    except subprocess.CalledProcessError as e:
+        print(f"Git command failed: {e}")
