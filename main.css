@@ -32,6 +32,14 @@ body {
   font-size: 1rem;
 }
 
+h1 {
+  color: var(--color-accent);
+}
+
+h2 {
+  color: var(--color-accent-light);
+}
+
 h3 {
   display: inline-block;
   font-size: inherit;
@@ -103,48 +111,6 @@ footer {
     
 @keyframes blink {
   50% { border-color: transparent;}
-}
-
-/* table styling */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1rem 0;
-  font-size: inherit;
-}
-
-table th,
-table td {
-  padding: 0.75rem 1rem;
-  text-align: left;
-  /* border: 1px solid var(--color-selection); */
-  vertical-align: top;
-}
-
-table th {
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font-weight: 700;
-  /* border-bottom: 2px solid var(--color-text-secondary); */
-}
-
-table td {
-  background-color: var(--color-background);
-  color: var(--color-text);
-}
-
-table tr:nth-child(even) td {
-  background-color: var(--color-surface-hover);
-}
-
-table tr:hover td {
-  background-color: var(--color-surface);
-  color: var(--color-url);
-}
-
-table td:empty {
-  background-color: transparent;
-  /* border: 1px solid transparent; */
 }
 
 /* dynamic resizing */
