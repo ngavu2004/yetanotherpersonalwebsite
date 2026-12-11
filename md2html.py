@@ -6,6 +6,7 @@ from markdown.extensions import Extension
 from markdown.inlinepatterns import InlineProcessor
 import shutil
 from xml.etree import ElementTree as etree
+from bs4 import BeautifulSoup
 
 
 
@@ -97,8 +98,48 @@ def convert_to_html(file_path):
     # Save to an HTML file
     with open(f"./blogs/{file_name}.html", "w", encoding="utf-8") as f:
         f.write(full_html)
+    saved_dir = f"./blogs/{file_name}.html"
+    print(f"Saved to {saved_dir}")
 
-    print(f"Saved to ./blogs/{file_name}.html")
+    return file_name, saved_dir
+
+def add_blog_link(blog_name, blog_dir):
+    # 1. Read the existing HTML file
+    file_path = "index.html"
+    with open(file_path, "r", encoding="utf-8") as file:
+        soup = BeautifulSoup(file.read(), "html.parser")
+
+    # 2. Find the target <div> (e.g., by id or class)
+    target_div = soup.find("div", id="blog-list")
+
+    if target_div:
+        # Optional: Look for an existing <ul> inside the div, or create one if it doesn't exist
+        ul = target_div.find("ul")
+        if not ul:
+            ul = soup.new_tag("ul")
+            target_div.append(ul)
+
+        # Check if the a tag with same href already exist
+        exist_blog_tag = soup.find("a", href=blog_dir)
+        if exist_blog_tag:
+            print("This blog already existed. End.")
+            return
+        else:
+            print("Adding the blog to the main page...")
+
+        # 3. Create the new <li> and <a> tags
+        new_li = soup.new_tag("li")
+        new_link = soup.new_tag("a", href=blog_dir)
+        new_link.string = blog_name
+
+        # 4. Nest the <a> inside the <li>, and append the <li> to the <ul>
+        new_li.append(new_link)
+        ul.append(new_li)
+
+        # 5. Write the updated HTML back to the file
+        with open(file_path, "w", encoding="utf-8") as file:
+            file.write(str(soup))
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
@@ -108,4 +149,6 @@ if __name__ == "__main__":
     parser.add_argument('filename')
     args = parser.parse_args()
     
-    convert_to_html(args.filename)
+    blog_name, saved_dir = convert_to_html(args.filename)
+    add_blog_link(blog_name, saved_dir)
+    print(f"Done added {blog_name} to the blog list!")
